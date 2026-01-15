@@ -2,7 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\EmailVerificationController;
-use App\Http\Controllers\Auth\SocialAuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,12 +16,13 @@ Route::prefix('auth')->group(function () {
     // Standard authentication
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
+});
 
-    // Social authentication
-    Route::get('/{provider}', [SocialAuthController::class, 'redirect'])
-        ->where('provider', 'google|apple');
-    Route::get('/{provider}/callback', [SocialAuthController::class, 'callback'])
-        ->where('provider', 'google|apple');
+// Password reset routes (public)
+Route::prefix('password')->group(function () {
+    Route::post('/forgot', [PasswordResetController::class, 'sendResetLink']);
+    Route::post('/verify-token', [PasswordResetController::class, 'verifyToken']);
+    Route::post('/reset', [PasswordResetController::class, 'resetPassword']);
 });
 
 // Protected routes

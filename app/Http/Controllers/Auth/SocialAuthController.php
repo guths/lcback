@@ -76,9 +76,21 @@ class SocialAuthController extends Controller
                     'email_verified_at' => now(),
                 ]);
             } else {
-                // Update avatar if not set
+                // Update existing user: verify email and set avatar if not set
+                $updates = [];
+
+                // Auto-verify email since OAuth providers verify emails
+                if (! $user->email_verified_at) {
+                    $updates['email_verified_at'] = now();
+                }
+
+                // Set avatar if not already set
                 if (! $user->avatar && $socialUser->getAvatar()) {
-                    $user->update(['avatar' => $socialUser->getAvatar()]);
+                    $updates['avatar'] = $socialUser->getAvatar();
+                }
+
+                if (! empty($updates)) {
+                    $user->update($updates);
                 }
             }
 
