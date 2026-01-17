@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\PropertyController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Auth\EmailVerificationController;
 use App\Http\Controllers\Auth\PasswordResetController;
@@ -36,4 +37,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/email/verification-notification', [EmailVerificationController::class, 'sendVerificationEmail']);
     Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])->name('verification.verify');
     Route::get('/email/verify-status', [EmailVerificationController::class, 'status']);
+});
+
+// Public property routes
+Route::prefix('properties')->group(function () {
+    Route::get('/', [PropertyController::class, 'index']);
+    Route::get('/filters', [PropertyController::class, 'filters']);
+    Route::get('/{property}', [PropertyController::class, 'show']);
 });
